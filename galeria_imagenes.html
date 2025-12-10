@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería de Imágenes - EL VELO DE LA NOCHE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .galeria-item {
+            overflow: hidden;
+            border: 3px solid var(--color-rojo-sombra);
+            box-shadow: 0 0 15px var(--color-rojo-sombra);
+            position: relative;
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 300px; /* Tamaño uniforme */
+            object-fit: cover; /* Centrar y sin zoom */
+            display: block;
+            transition: transform 0.3s ease-in-out;
+        }
+        .galeria-item:hover img {
+            transform: scale(1.05); /* Pequeño efecto al pasar el mouse */
+        }
+        .leyenda-titulo-galeria {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <h2>Otras Secciones</h2>
+        <a href="index.html">Página Principal</a>
+        <a href="galeria_multimedia.html">Galería Multimedia</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+    <span class="openbtn" onclick="openNav()">&#9776; Menú</span>
+
+    <header>
+        <h1 class="titulo-principal">GALERÍA VISUAL</h1>
+        <p class="subtitulo">El Rostro de los Mitos</p>
+        <hr class="divider">
+    </header>
+
+    <main class="galeria-content">
+        
+        <h2 class="leyenda-titulo-galeria">LA LLORONA</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="llorona_gal_01.jpg" alt="La Llorona en el río"></div>
+            <div class="galeria-item"><img src="llorona_gal_02.jpg" alt="Silueta en la neblina"></div>
+            <div class="galeria-item"><img src="llorona_gal_03.jpg" alt="Dibujo antiguo de la Llorona"></div>
+        </div>
+
+        <h2 class="leyenda-titulo-galeria">EL CHUPACABRAS</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="chupa_gal_01.jpg" alt="Criatura atacando"></div>
+            <div class="galeria-item"><img src="chupa_gal_02.jpg" alt="Rastro de sangre"></div>
+            <div class="galeria-item"><img src="chupa_gal_03.jpg" alt="Foto borrosa del Chupacabras"></div>
+        </div>
+        
+        <h2 class="leyenda-titulo-galeria">SLENDER MAN</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="slender_gal_01.jpg" alt="Slender Man entre árboles"></div>
+            <div class="galeria-item"><img src="slender_gal_02.jpg" alt="Figura acechando"></div>
+            <div class="galeria-item"><img src="slender_gal_03.jpg" alt="Slender Man en un parque infantil"></div>
+        </div>
+        
+        <h2 class="leyenda-titulo-galeria">AUTOESTOPISTA FANTASMA</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="auto_gal_01.jpg" alt="Mujer en la carretera"></div>
+            <div class="galeria-item"><img src="auto_gal_02.jpg" alt="Detalle del vestido"></div>
+            <div class="galeria-item"><img src="auto_gal_03.jpg" alt="Carro en la niebla"></div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Proyecto Trimestral - Desarrollado por: Gabriela Valera, Alisson Batista, Rosanny Castellón, Andrea Hernández.</p>
+    </footer>
+    <script src="scripts.js"></script>
+</body>
+</html>

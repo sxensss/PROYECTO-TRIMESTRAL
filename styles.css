@@ -1,0 +1,464 @@
+/* 1. PALETA DE COLORES */
+:root {
+    --color-fondo: #121212;
+    --color-gris-claro: #E0E0E0;
+    --color-gris-oscuro: #242424;
+    --color-rojo-acento: #A60000;
+    --color-rojo-sombra: #770000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    /* Degradado radial: Centro rojizo transparente, bordes transparentes */
+    background: radial-gradient(circle, rgba(166, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    padding: 60px 20px; /* Un poco más de espacio arriba y abajo */
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(166, 0, 0, 0.3); /* Una línea sutil abajo */
+}
+/* 2. FUENTES (Cargadas desde Google Fonts en el HTML) */
+/* Aplicar la fuente de texto principal (Inter) */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-gris-claro);
+    line-height: 1.6;
+    padding-top: 50px;
+    
+    /* --- INICIO DEL NUEVO FONDO --- */
+    background-color: #000000; /* Fondo base negro */
+    /* Degradado: Negro -> Rojo Muy Oscuro -> Negro */
+    background: linear-gradient(135deg, #0a0a0a 0%, #2b0000 50%, #0a0a0a 100%);
+    background-size: 400% 400%; /* Hacemos el fondo grande para poder moverlo */
+    animation: fondoSiniestro 15s ease infinite; /* Animación de 15 segundos */
+    min-height: 100vh; /* Asegura que cubra toda la pantalla */
+    /* --- FIN DEL NUEVO FONDO --- */
+}
+
+/* Define la animación del fondo */
+@keyframes fondoSiniestro {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Aplicar la fuente de título (Creepster) a todos los elementos clave de cabecera/sección */
+.titulo-principal, .section-title, .leyenda-titulo, .subtitulo, .intro-title,
+.side-menu a, .openbtn, .frase-carrusel, table th { 
+    font-family: 'Creepster', cursive; 
+    color: var(--color-rojo-acento);
+}
+
+/* 3. TÍTULOS Y CABECERAS (CORRECCIÓN DE APILAMIENTO) */
+.titulo-principal, .subtitulo {
+    text-align: center;
+    text-shadow: 0 0 10px var(--color-rojo-sombra);
+    margin: 20px 0;
+    /* 🚨 CLAVE: Asegura que el H1 y el subtítulo se apilen verticalmente */
+    display: block; 
+    clear: both; /* Limpia cualquier flotación anterior (como el botón de menú) */
+}
+
+.titulo-principal {
+    font-size: 5em;
+    letter-spacing: 5px;
+    text-align: center;
+    margin: 20px 0;
+    display: block;
+    clear: both;
+    
+    /* --- NUEVA SOMBRA --- */
+    /* Sombra roja brillante y difusa para efecto de neón/sangre */
+    text-shadow: 0 0 10px var(--color-rojo-sombra), 0 0 20px var(--color-rojo-acento);
+}
+.subtitulo {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+/* Busca .section-title en tu archivo css/styles.css */
+
+.section-title {
+    font-size: 2.5em;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--color-rojo-acento);
+    padding-bottom: 5px;
+
+    /* --- CÓDIGO DE CENTRADO --- */
+    display: table;     /* Hace que la caja (y la línea roja) mida solo lo que mide el texto */
+    margin-left: auto;  /* Empuja desde la izquierda */
+    margin-right: auto; /* Empuja desde la derecha */
+    clear: both;        /* Asegura que no choque con nada a los lados */
+}
+
+.intro-title {
+    font-size: 2.5em;
+    text-align: left;
+    margin-left: 20px;
+    clear: both; /* Por si acaso */
+    border-bottom: 3px solid var(--color-rojo-acento);
+    display: block;
+    padding-bottom: 5px;
+}
+
+/* 4. NAVEGACIÓN Y DIVISORES (CORRECCIÓN DE APILAMIENTO) */
+.nav-principal {
+    text-align: center;
+    margin-bottom: 20px;
+    /* 🚨 CLAVE: Asegura que la navegación ocupe su propia línea */
+    display: block; 
+    clear: both; 
+}
+
+/* Estilo del contenedor para asegurar que el botón se centre */
+.nav-principal {
+    text-align: center;
+    margin-bottom: 30px;
+    display: block;
+    clear: both;
+}
+
+/* EL BOTÓN BURBUJA SANGRIENTA */
+.nav-principal a {
+    /* Forma y Tamaño */
+    display: inline-block;
+    padding: 15px 40px; /* Grande y cómodo */
+    border-radius: 50px; /* Esto crea la forma de burbuja/pastilla redonda */
+    
+    /* Tipografía */
+    font-family: 'Creepster', cursive;
+    font-size: 1.8em;
+    color: #ffffff; /* Texto blanco para contraste */
+    text-decoration: none;
+    letter-spacing: 2px;
+    
+    /* El efecto de SANGRE (Fondo) */
+    background-color: #7a0000; /* Color base */
+    /* Degradado: Rojo brillante arriba -> Rojo casi negro abajo (Efecto volumen) */
+    background: linear-gradient(to bottom, #b30000 0%, #4a0000 100%);
+    
+    /* Bordes y Brillo "Húmedo" */
+    border: 2px solid #ff4d4d; /* Un borde rojo más claro para resaltar */
+    box-shadow: 
+        0 0 15px rgba(255, 0, 0, 0.4), /* Resplandor rojo externo */
+        inset 0 5px 10px rgba(255, 255, 255, 0.2); /* Brillo blanco interno arriba (efecto líquido) */
+    
+    /* Transición suave para la animación */
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+/* ANIMACIÓN AL PASAR EL MOUSE (HOVER) */
+.nav-principal a:hover {
+    /* Se hace más brillante, como sangre fresca */
+    background: linear-gradient(to bottom, #ff1a1a 0%, #800000 100%);
+    color: #fff;
+    
+    /* Efecto de "palpitar" o crecer un poco */
+    transform: scale(1.05); 
+    
+    /* Aumenta el resplandor externo (como neón) */
+    box-shadow: 
+        0 0 25px rgba(255, 0, 0, 0.8), 
+        inset 0 5px 15px rgba(255, 255, 255, 0.3);
+        
+    border-color: #ff8080;
+    cursor: pointer;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, var(--color-fondo), var(--color-rojo-acento), var(--color-fondo));
+    margin: 30px 0;
+    clear: both;
+}
+
+/* 5. TABLA */
+.tabla-section {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9em;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid var(--color-gris-oscuro);
+}
+
+table th {
+    background-color: var(--color-rojo-acento);
+    color: var(--color-gris-claro);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+table tr:nth-child(even) {
+    background-color: var(--color-gris-oscuro);
+}
+
+table tr:hover {
+    background-color: #383838;
+}
+
+/* 6. CONTENEDORES DE LEYENDAS (Cajas de Texto + Carrusel) */
+.leyenda-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+}
+
+/* Invertir orden para diseño alterno (Leyenda-Carrusel / Carrusel-Leyenda) */
+.leyenda-container.reverse {
+    flex-direction: row-reverse;
+}
+
+.texto-leyenda {
+    flex: 1; 
+    min-width: 300px; 
+    background: linear-gradient(to bottom, var(--color-gris-oscuro), #383838); 
+    padding: 30px;
+    border: 3px solid var(--color-rojo-acento); 
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--color-rojo-sombra), 0 0 5px var(--color-rojo-acento) inset;
+    animation: fadeIn 1s ease-out; 
+}
+
+.leyenda-titulo {
+    font-size: 2em;
+    color: var(--color-rojo-acento);
+    margin-top: 0;
+    border-bottom: 2px dashed var(--color-rojo-sombra);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.texto-leyenda p {
+    margin-bottom: 15px;
+    text-align: justify;
+    padding: 0 5px;
+}
+
+.frase-leyenda {
+    font-style: italic;
+    color: var(--color-rojo-acento);
+    margin-top: 20px;
+    border-left: 5px solid var(--color-rojo-acento);
+    padding-left: 10px;
+}
+
+/* 7. CARRUSEL DE IMÁGENES */
+.carrusel-leyenda {
+    flex-basis: 350px; 
+    min-width: 350px;
+    text-align: center;
+}
+
+.carrusel {
+    width: 350px;
+    height: 350px; 
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 5px double var(--color-rojo-sombra);
+    box-shadow: 0 0 20px var(--color-rojo-sombra);
+}
+
+.carrusel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.carrusel-img.active {
+    opacity: 1;
+}
+
+.frase-carrusel {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: var(--color-rojo-acento);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+/* 8. ANIMACIONES */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.texto-leyenda {
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* 6. MENÚ LATERAL (SIDE MENU) */
+.side-menu {
+    height: 100%;
+    width: 0; /* Cerrado por defecto */
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.95); /* Fondo negro casi opaco */
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    border-left: 5px solid var(--color-rojo-acento);
+    box-shadow: -10px 0 30px rgba(166, 0, 0, 0.3); /* Sombra roja hacia la izquierda */
+}
+
+/* Título "Otras Secciones" dentro del menú */
+.side-menu h2 {
+    color: var(--color-rojo-acento);
+    text-align: center;
+    font-family: 'Creepster', cursive;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-shadow: 0 0 10px var(--color-rojo-sombra);
+}
+
+/* ESTILO BURBUJA SANGRIENTA PARA LOS ENLACES */
+.side-menu a {
+    /* Posicionamiento y Espacio */
+    display: block;
+    margin: 15px 20px; /* Margen para separarlos entre sí */
+    text-align: center; /* Texto centrado */
+    padding: 12px 10px; /* Relleno cómodo */
+    
+    /* Forma de Burbuja */
+    border-radius: 30px; 
+    
+    /* Tipografía */
+    text-decoration: none;
+    font-size: 1.2em; /* Un poco más pequeño para que quepa bien */
+    color: #ffffff;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+    transition: 0.3s;
+
+    /* EL EFECTO SANGRE (Igual al botón principal) */
+    background-color: #7a0000;
+    background: linear-gradient(to bottom, #b30000 0%, #4a0000 100%);
+    border: 2px solid #ff4d4d;
+    box-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.4), 
+        inset 0 5px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* HOVER (Al pasar el mouse por los enlaces del menú) */
+.side-menu a:hover {
+    background: linear-gradient(to bottom, #ff1a1a 0%, #800000 100%);
+    color: #fff;
+    transform: scale(1.05); /* Crece un poco */
+    border-color: #ff8080;
+    box-shadow: 
+        0 0 20px rgba(255, 0, 0, 0.8), 
+        inset 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* EXCEPCIÓN: BOTÓN DE CERRAR (X) */
+/* Esto evita que la "X" tenga el fondo rojo y la burbuja */
+.side-menu .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 3em;
+    margin-left: 0;
+    margin-top: 0;
+    padding: 0;
+    
+    /* Quitamos el estilo de burbuja */
+    background: none; 
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    width: auto;
+    color: var(--color-gris-claro);
+}
+
+.side-menu .closebtn:hover {
+    background: none;
+    box-shadow: none;
+    color: var(--color-rojo-acento); /* Solo cambia de color a rojo */
+    transform: scale(1.2); /* Crece un poco pero sin fondo */
+}
+
+.openbtn {
+    font-size: 2em;
+    cursor: pointer;
+    background-color: var(--color-rojo-acento);
+    color: var(--color-fondo);
+    padding: 5px 15px;
+    border: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 90;
+    font-family: 'Creepster', cursive;
+}
+
+/* 10. FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-gris-oscuro);
+    border-top: 2px solid var(--color-rojo-acento);
+    font-size: 0.8em;
+    margin-top: 50px;
+}
+
+/* 11. RESPONSIVE DESIGN */
+@media screen and (max-width: 1000px) {
+    .leyenda-container {
+        flex-direction: column;
+    }
+    .leyenda-container.reverse {
+        flex-direction: column; 
+    }
+    .carrusel-leyenda {
+        min-width: 100%;
+    }
+    .carrusel {
+        width: 100%;
+        height: auto; 
+        max-width: 350px;
+    }
+    .texto-leyenda {
+        min-width: 100%;
+    }
+    .titulo-principal {
+        font-size: 3em;
+    }
+}

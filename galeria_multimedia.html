@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería Multimedia - EL VELO DE LA NOCHE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .video-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: var(--color-gris-oscuro);
+            border: 5px solid var(--color-rojo-acento); 
+            box-shadow: 0 0 25px var(--color-rojo-sombra);
+            /* Estilo de metraje antiguo */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            /* Simula el efecto de grano de película blanco y negro */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWwmmTAAAAFElEQVQIW2NgYGAQBOC0sYphCRAAH3sC2Tq99gUAAAAASUVORK5CYII=');
+            opacity: 0.1;
+            filter: grayscale(100%);
+            z-index: 10;
+        }
+
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            background-color: black;
+        }
+
+        .video-responsive iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-item {
+            margin-bottom: 50px;
+        }
+
+        .video-leyenda-titulo {
+            text-align: center;
+            font-family: 'TituloTerror', cursive;
+            color: var(--color-gris-claro);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <h2>Otras Secciones</h2>
+        <a href="index.html">Página Principal</a>
+        <a href="galeria_imagenes.html">Galería de Imágenes</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+    <span class="openbtn" onclick="openNav()">&#9776; Menú</span>
+
+    <header>
+        <h1 class="titulo-principal">ARCHIVOS DE METRAJE</h1>
+        <p class="subtitulo">Documentos Visuales de lo Sobrenatural</p>
+        <hr class="divider">
+    </header>
+
+    <main>
+        
+        <div class="video-item">
+            <h3 class="video-leyenda-titulo">LA LLORONA - Análisis Documental</h3>
+            <div class="video-container">
+                <div class="video-responsive">
+                    <iframe 
+                        src="https://www.youtube.com/embed/VIDEO_ID_LLORONA" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-item">
+            <h3 class="video-leyenda-titulo">EL CHUPACABRAS - El Archivo Clasificado</h3>
+            <div class="video-container">
+                <div class="video-responsive">
+                    <iframe 
+                        src="https://www.youtube.com/embed/VIDEO_ID_CHUPACABRAS" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Proyecto Trimestral - Desarrollado por: Gabriela Valera, Alisson Batista, Rosanny Castellón, Andrea Hernández.</p>
+    </footer>
+    <script src="scripts.js"></script>
+</body>
+</html>

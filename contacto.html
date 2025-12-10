@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto - EL VELO DE LA NOCHE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--color-gris-oscuro);
+            border: 5px double var(--color-rojo-acento);
+            border-radius: 15px;
+            box-shadow: 0 0 25px var(--color-rojo-sombra);
+            animation: pulseShadow 2s infinite alternate; /* Animación espeluznante */
+        }
+
+        @keyframes pulseShadow {
+            from { box-shadow: 0 0 20px var(--color-rojo-sombra); }
+            to { box-shadow: 0 0 35px var(--color-rojo-acento); }
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-rojo-acento);
+            font-family: 'TituloTerror', cursive;
+            font-size: 1.2em;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 2px solid var(--color-rojo-sombra);
+            background-color: var(--color-fondo);
+            color: var(--color-gris-claro);
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-container input[type="text"]:focus,
+        .form-container input[type="email"]:focus,
+        .form-container textarea:focus {
+            border-color: var(--color-rojo-acento);
+            outline: none;
+        }
+        
+        .form-container textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-container button {
+            background-color: var(--color-rojo-acento);
+            color: var(--color-fondo);
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-family: 'TituloTerror', cursive;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .form-container button:hover {
+            background-color: var(--color-rojo-sombra);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div id="sideMenu" class="side-menu">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <h2>Otras Secciones</h2>
+        <a href="index.html">Página Principal</a>
+        <a href="galeria_imagenes.html">Galería de Imágenes</a>
+        <a href="galeria_multimedia.html">Galería Multimedia</a>
+    </div>
+    <span class="openbtn" onclick="openNav()">&#9776; Menú</span>
+
+    <header>
+        <h1 class="titulo-principal">CONTACTO</h1>
+        <p class="subtitulo">DÉJANOS TU TESTIMONIO</p>
+        <hr class="divider">
+    </header>
+
+    <main>
+        <div class="form-container">
+            <p style="text-align: center; margin-bottom: 20px;">
+                ¿Tienes un encuentro o una leyenda local que compartir? 
+                Escríbenos y ayúdanos a desvelar más historias que se ocultan en la oscuridad.
+            </p>
+            <form action="#" method="POST">
+                
+                <label for="nombre">Nombre (o Pseudónimo):</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="email">E-mail de Contacto (Opcional):</label>
+                <input type="email" id="email" name="email">
+
+                <label for="asunto">Asunto:</label>
+                <input type="text" id="asunto" name="asunto" required>
+
+                <label for="mensaje">Tu Testimonio/Relato Extenso:</label>
+                <textarea id="mensaje" name="mensaje" required></textarea>
+
+                <button type="submit">Enviar al Velo</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Proyecto Trimestral - Desarrollado por: Gabriela Valera, Alisson Batista, Rosanny Castellón, Andrea Hernández.</p>
+    </footer>
+    <script src="scripts.js"></script>
+</body>
+</html>
